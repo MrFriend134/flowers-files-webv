@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flower's Files — Red Privada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Puerta de Enlace (Login) -->
+  <section id="login-section" class="gateway">
+    <div class="gateway__glow"></div>
+    <div class="gateway__card">
+      <div class="gateway__lang">
+        <button type="button" id="lang-es" class="btn-lang active" data-lang="es">ES</button>
+        <button type="button" id="lang-en" class="btn-lang" data-lang="en">EN</button>
+      </div>
+      <h1 class="gateway__title">
+        <span class="gateway__title-icon">◆</span>
+        Flower's Files
+      </h1>
+      <p class="gateway__subtitle" data-i18n="gateway_subtitle">Puerta de Enlace — Acceso al Sistema</p>
+      <form id="login-form" class="gateway__form">
+        <input type="email" id="login-email" placeholder="Correo" required autocomplete="email">
+        <input type="password" id="login-password" placeholder="Contraseña" data-i18n-placeholder="placeholder_password" required autocomplete="current-password">
+        <input type="text" id="login-nickname" placeholder="Apodo (visible en el sistema)" data-i18n-placeholder="placeholder_nickname" maxlength="20">
+        <div class="gateway__actions">
+          <button type="submit" id="btn-login" class="btn btn--primary" data-i18n="btn_enter">Entrar al Sistema</button>
+          <button type="button" id="btn-register" class="btn btn--secondary" data-i18n="btn_register">Registrar Cuenta</button>
+        </div>
+      </form>
+      <p id="login-error" class="gateway__error"></p>
+    </div>
+  </section>
+
+  <!-- Sistema Principal (oculto hasta login) -->
+  <main id="app-main" class="app hidden">
+    <header class="app__header">
+      <div class="app__brand">
+        <span class="app__logo">◆</span>
+        <h1>Flower's Files</h1>
+        <span class="app__tagline" data-i18n="tagline">Centro de Datos Global</span>
+      </div>
+      <div class="app__user">
+        <button id="btn-settings" class="btn btn--icon" title="Ajustes" aria-label="Ajustes">⚙</button>
+        <span id="user-badge" class="badge badge--novato" data-rank="0">Novato</span>
+        <span id="user-name" class="app__username">—</span>
+        <span id="user-files-count" class="app__files-count" data-i18n="files_count">0 archivos</span>
+        <button id="btn-logout" class="btn btn--ghost" data-i18n="btn_logout">Salir</button>
+      </div>
+    </header>
+
+    <div class="app__layout">
+      <!-- Centro de Datos Global (Feed) -->
+      <section class="feed">
+        <div class="feed__bar">
+          <h2 class="feed__title" data-i18n="feed_title">◆ Almacenamiento Inteligente</h2>
+          <button id="btn-upload" class="btn btn--neon" data-i18n="btn_upload">+ Subir Archivo</button>
+        </div>
+        <input type="file" id="file-input" class="feed__file-input" multiple hidden>
+        <ul id="files-list" class="feed__list"></ul>
+      </section>
+
+      <!-- El Nexo (Chat Global) -->
+      <aside class="nexus">
+        <h2 class="nexus__title" data-i18n="nexus_title">◆ El Nexo</h2>
+        <p class="nexus__subtitle" data-i18n="nexus_subtitle">Chat en tiempo real</p>
+        <ul id="chat-messages" class="nexus__messages"></ul>
+        <form id="chat-form" class="nexus__form">
+          <input type="text" id="chat-input" placeholder="Escribe un mensaje..." data-i18n-placeholder="chat_placeholder" maxlength="200" autocomplete="off">
+          <button type="submit" class="btn btn--send" data-i18n="btn_send">Enviar</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Panel de Ajustes (modal) -->
+  <div id="settings-overlay" class="modal-overlay hidden">
+    <div class="modal settings-modal">
+      <div class="modal__header">
+        <h2 class="modal__title" data-i18n="settings_title">Ajustes</h2>
+        <button type="button" id="settings-close" class="modal__close" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="settings__group">
+          <label class="settings__label" data-i18n="settings_language">Idioma</label>
+          <div class="settings__lang">
+            <button type="button" class="btn-lang" data-lang="es">Español</button>
+            <button type="button" class="btn-lang" data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="settings__group">
+          <label class="settings__label" data-i18n="settings_session">Control de Sesión</label>
+          <p class="settings__hint" data-i18n="settings_session_hint">Tu rango y nombre se guardan en la nube. Salir cierra la sesión de forma segura.</p>
+          <button type="button" id="btn-logout-settings" class="btn btn--ghost" data-i18n="btn_logout">Salir del Sistema</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
